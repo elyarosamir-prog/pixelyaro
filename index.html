@@ -153,27 +153,46 @@
   .why-item h3{font-size:17px; margin-bottom:8px;}
   .why-item p{color:var(--mist); font-size:15px;}
 
-  /* ---------- portfolio ---------- */
+  /* ---------- portfolio (masonry: each item keeps its real aspect ratio) ---------- */
   .portfolio-grid{
-    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+    columns:3 220px; column-gap:18px;
   }
   .pf-card{
     background:var(--white); border-radius:10px; overflow:hidden;
     border:1px solid var(--line-light);
     transition:transform .3s ease, box-shadow .3s ease;
+    break-inside:avoid; margin-bottom:18px; display:inline-block; width:100%;
   }
   .pf-card:hover{transform:translateY(-6px); box-shadow:0 18px 32px rgba(21,22,26,.1);}
-  .pf-media{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#e9e9ec;}
-  .pf-card video.pf-media{object-fit:cover;}
+  .pf-media{width:100%; height:auto; display:block; background:#e9e9ec;}
   .pf-cap{padding:14px 16px;}
   .pf-cap strong{display:block; font-family:var(--font-ar); font-size:14px; margin-bottom:3px;}
   .pf-cap span{display:block; font-size:12.5px; color:var(--mist);}
-  .pf-wide{grid-column:span 2;}
   .pf-more{
     margin-top:30px; display:flex; align-items:center; gap:10px; font-size:14px; color:var(--mist);
   }
   .pf-more a{color:var(--accent); font-weight:700; text-decoration:none;}
   .pf-more a:hover{text-decoration:underline;}
+
+  /* ---------- how it works + faq ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  .step{background:var(--white); border:1px solid var(--line-light); border-radius:10px; padding:26px 24px; transition:transform .25s ease, box-shadow .25s ease;}
+  .step:hover{transform:translateY(-5px); box-shadow:0 14px 28px rgba(21,22,26,.08);}
+  .step .n{font-family:var(--font-lat); color:var(--accent); font-weight:700; font-size:14px; direction:ltr; display:block; margin-bottom:14px;}
+  .step h3{font-size:17px; margin-bottom:8px;}
+  .step p{color:var(--mist); font-size:15px;}
+  .faq{margin-top:64px; max-width:760px;}
+  .faq h2{margin-bottom:26px;}
+  .faq details{border-top:1px solid var(--line-light); padding:18px 0;}
+  .faq details:last-child{border-bottom:1px solid var(--line-light);}
+  .faq summary{
+    cursor:pointer; list-style:none; font-family:var(--font-ar); font-weight:700; font-size:16px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+'; font-family:var(--font-lat); font-size:22px; color:var(--accent); transition:transform .25s ease;}
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq details p{margin-top:12px; color:var(--mist); font-size:15px; max-width:620px;}
 
   /* ---------- founder ---------- */
   .founder{display:flex; gap:36px; align-items:center; flex-wrap:wrap;}
@@ -231,17 +250,16 @@
   @media(max-width:760px){
     .services{grid-template-columns:1fr;}
     .why{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;}
-    .portfolio-grid{grid-template-columns:1fr 1fr;}
-    .pf-wide{grid-column:span 2;}
+    .portfolio-grid{columns:2 160px;}
     .route-cities{flex-direction:column; gap:26px; align-items:flex-start;}
     .city, .city:first-child, .city:nth-child(2), .city:last-child{width:auto; text-align:right;}
     .route-line{display:none;}
     .founder{flex-direction:column; align-items:flex-start;}
   }
   @media(max-width:460px){
-    .portfolio-grid{grid-template-columns:1fr;}
-    .pf-wide{grid-column:span 1;}
+    .portfolio-grid{columns:1;}
   }
   a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   @media (prefers-reduced-motion: reduce){
@@ -367,32 +385,90 @@
     <p class="kicker reveal">شغلنا</p>
     <h2 class="reveal" style="color:var(--white);">عينات حقيقية من شغل اتنفذ وسلّمناه فعلاً</h2>
     <div class="portfolio-grid reveal-stagger">
-      <div class="pf-card pf-wide">
-        <video class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/video/grad-project.mp4" muted loop playsinline controls></video>
+      <div class="pf-card">
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image14.webp" alt="بوستر ومونتاج معسكر حكايات من دندرة" loading="lazy">
+        <div class="pf-cap"><strong>بوستر ومونتاج — معسكر حكايات من دندرة</strong><span>تصميم ومونتاج</span></div>
+      </div>
+      <div class="pf-card">
+        <video class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/video/grad-project.mp4" muted loop playsinline controls></video>
         <div class="pf-cap"><strong>فيديو مشروع تخرج — كلية الهندسة</strong><span>نُشر على الصفحة الرسمية للكلية</span></div>
       </div>
       <div class="pf-card">
-        <img class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/img/image19.webp" alt="تصميم المتحف المصري الكبير" loading="lazy">
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image19.webp" alt="تصميم المتحف المصري الكبير" loading="lazy">
         <div class="pf-cap"><strong>تصميم — المتحف المصري الكبير</strong><span>جرافيك ديزاين</span></div>
       </div>
       <div class="pf-card">
-        <img class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/img/image16.webp" alt="هوية بصرية للإسكندرية" loading="lazy">
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image16.webp" alt="هوية بصرية للإسكندرية 1" loading="lazy">
         <div class="pf-cap"><strong>هوية بصرية — الإسكندرية</strong><span>براند ديزاين</span></div>
       </div>
       <div class="pf-card">
-        <img class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/img/image14.webp" alt="بوستر ومونتاج معسكر حكايات من دندرة" loading="lazy">
-        <div class="pf-cap"><strong>بوستر ومونتاج — معسكر حكايات من دندرة</strong><span>تصميم ومونتاج</span></div>
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image17.webp" alt="هوية بصرية للإسكندرية 2" loading="lazy">
+        <div class="pf-cap"><strong>هوية بصرية — الإسكندرية</strong><span>براند ديزاين</span></div>
       </div>
-      <div class="pf-card pf-wide">
-        <video class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/video/misc1.mp4" muted loop playsinline controls></video>
+      <div class="pf-card">
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image18.webp" alt="هوية بصرية للإسكندرية 3" loading="lazy">
+        <div class="pf-cap"><strong>هوية بصرية — الإسكندرية</strong><span>براند ديزاين</span></div>
+      </div>
+      <div class="pf-card">
+        <video class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/video/misc1.mp4" muted loop playsinline controls></video>
         <div class="pf-cap"><strong>برومو فرح</strong><span>مونتاج ريلز مناسبات</span></div>
       </div>
       <div class="pf-card">
-        <img class="pf-media" src="https://pixelyaro-luxor-university-site2.vercel.app/assets/img/image20.webp" alt="بوستر وزارة الشباب والرياضة" loading="lazy">
-        <div class="pf-cap"><strong>بوستر رسمي — وزارة الشباب والرياضة</strong><span>صفحة "واي"</span></div>
+        <img class="pf-media" src="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image20.webp" alt="بوستر وزارة الشباب والرياضة" loading="lazy">
+        <div class="pf-cap"><strong>بوستر رسمي — YLY (شباب يقود شباب)</strong><span>وزارة الشباب والرياضة</span></div>
       </div>
     </div>
     <p class="pf-more reveal">المحفظة الكاملة وتفاصيل كل مشروع موجودة على <a href="https://www.behance.net/elyarosamir" target="_blank" rel="noopener">Behance</a></p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="kicker reveal">الشغل معانا</p>
+    <h2 class="reveal">بتشتغل معانا إزاي؟ تلات خطوات بس</h2>
+    <div class="steps reveal-stagger">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>تواصل على واتساب</h3>
+        <p>ابعت تفاصيل المناسبة أو النشاط التجاري، ونوع الخدمة اللي محتاجها، والمكان والتاريخ.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>اتفاق على الباقة</h3>
+        <p>بنحدد الباقة والسعر والموعد: باقة ثابتة للمناسبات، أو تسعير بالقطعة لكل ريلز إعلاني.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>تصوير وتسليم</h3>
+        <p>بنيجي لموقعك ونصوّر، وبنعالج ونسلّم الشغل رقمياً بسرعة، في أغلب الحالات في نفس اليوم.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h2 class="reveal">أسئلة شائعة</h2>
+      <div class="reveal">
+        <details>
+          <summary>السعر بيتحدد إزاي؟</summary>
+          <p>على حسب نوع الخدمة: المناسبات (تخرج، خطوبة، أعياد ميلاد) بباقة ثابتة حسب عدد الساعات، والريلز الإعلانية للمحلات بتسعير ثابت لكل فيديو. ابعت تفاصيل طلبك على واتساب وهتاخد السعر بشكل واضح قبل ما نبدأ.</p>
+        </details>
+        <details>
+          <summary>إمتى بستلم الشغل؟</summary>
+          <p>الاستوديو متنقل والمعالجة بتتم بشكل فوري، فغالباً التسليم بيكون في نفس يوم التصوير أو بعده بوقت قصير جداً، حسب حجم الشغل المطلوب.</p>
+        </details>
+        <details>
+          <summary>بتغطّوا أنهي أماكن؟</summary>
+          <p>قوص وقنا والأقصر. إحنا اللي بنيجي لموقعك (قاعة، محل، كافيه، جامعة) من غير ما تتحرك.</p>
+        </details>
+        <details>
+          <summary>الدفع بيتم إزاي؟</summary>
+          <p>تحويل بنكي، أو دفع رقمي (إنستاباي، فودافون كاش، اتصالات كاش)، أو نقدي.</p>
+        </details>
+        <details>
+          <summary>لازم أحجز قبلها بقد إيه؟</summary>
+          <p>كل ما كان الحجز أبكر كان أضمن، خصوصاً في مواسم الضغط زي مواسم التخرج. ابعت على واتساب وهنأكدلك أقرب موعد متاح.</p>
+        </details>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -401,11 +477,14 @@
     <img class="founder-photo" src="assets/founder.jpg" alt="اليارو سمير صلاح">
     <div class="founder-text">
       <span class="founder-mark">Elyaro Samir Salah</span>
-      <p>بكسليارو مشروع فردي بيديره اليارو سمير صلاح، طالب في كلية الحاسبات والمعلومات بجامعة الأقصر، وبيجمع بين خلفية تقنية في المعالجة الرقمية وخبرة عملية في الجرافيك ديزاين والمونتاج.</p>
+      <p>بكسليارو مشروع فردي بيديره اليارو سمير صلاح، طالب في كلية الحاسبات والمعلومات بجامعة الأقصر، وبيجمع بين خلفية تقنية في المعالجة الرقمية و3 سنين خبرة عملية متراكمة في الجرافيك ديزاين (بوسترات، لوجوهات، هويات بصرية كاملة) والمونتاج.</p>
       <div class="founder-badges">
         <a class="badge-link" href="https://www.behance.net/elyarosamir" target="_blank" rel="noopener">Behance ↗</a>
-        <span class="badge-link" style="cursor:default;">شهادة Microsoft معتمدة في التصميم</span>
+        <a class="badge-link" href="https://pixelyaro-luxor-university-site-v3.vercel.app/assets/img/image57.webp" target="_blank" rel="noopener">شهادة Microsoft معتمدة في التصميم ↗</a>
       </div>
+      <p style="margin-top:14px; font-size:13px; color:var(--mist);">
+        عايز تعرف أكتر عن المؤسس؟ <a href="https://linktr.ee/_EL_LORD" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700; text-decoration:none;">من هنا</a>
+      </p>
     </div>
   </div>
 </section>
